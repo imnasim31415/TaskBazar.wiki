@@ -179,33 +179,7 @@ This document provides a detailed description of all tables and relationships in
 
 ## Table Definitions
 
-### 1. `Job_Confirmed`
-**Description:** Tracks confirmed jobs, including the freelancer working on the job, start and end times, and job status.
-
-| Column Name    | Data Type   | Description                                     |
-|----------------|-------------|-------------------------------------------------|
-| `Id`           | long        | Primary Key. Unique identifier for the job.     |
-| `job_post_id`  | long        | Foreign Key. References the related job post.   |
-| `Transaction_Id` | long      | References the related transaction.             |
-| `Start_Time`   | TimeStamp   | Job start time.                                 |
-| `End_Time`     | TimeStamp   | Job end time.                                   |
-| `Job_Status`   | Enum        | Status of the job (`done`, `doing`).            |
-| `Freelancer_Id` | long       | Foreign Key. References the freelancer assigned.|
-
----
-
-### 2. `Conversation`
-**Description:** Represents conversations between freelancers and clients.
-
-| Column Name      | Data Type | Description                                   |
-|------------------|-----------|-----------------------------------------------|
-| `Id`             | long      | Primary Key. Unique identifier for the conversation. |
-| `Freelancer_Id`  | long      | Foreign Key. References the freelancer.       |
-| `Client_Id`      | long      | Foreign Key. References the client.           |
-
----
-
-### 3. `Freelancer`
+### 1. `Freelancer`
 **Description:** Contains details about freelancers.
 
 | Column Name       | Data Type   | Description                                  |
@@ -233,7 +207,7 @@ This document provides a detailed description of all tables and relationships in
 
 ---
 
-### 4. `Client`
+### 2. `Client`
 **Description:** Contains details about clients.
 
 | Column Name | Data Type | Description                        |
@@ -253,6 +227,33 @@ This document provides a detailed description of all tables and relationships in
 - One-to-Many with `Job_Post` via `Client_Id`.
 
 ---
+
+### 3. `Job_Confirmed`
+**Description:** Tracks confirmed jobs, including the freelancer working on the job, start and end times, and job status.
+
+| Column Name    | Data Type   | Description                                     |
+|----------------|-------------|-------------------------------------------------|
+| `Id`           | long        | Primary Key. Unique identifier for the job.     |
+| `job_post_id`  | long        | Foreign Key. References the related job post.   |
+| `Transaction_Id` | long      | References the related transaction.             |
+| `Start_Time`   | TimeStamp   | Job start time.                                 |
+| `End_Time`     | TimeStamp   | Job end time.                                   |
+| `Job_Status`   | Enum        | Status of the job (`done`, `doing`).            |
+| `Freelancer_Id` | long       | Foreign Key. References the freelancer assigned.|
+
+---
+
+### 4. `Conversation`
+**Description:** Represents conversations between freelancers and clients.
+
+| Column Name      | Data Type | Description                                   |
+|------------------|-----------|-----------------------------------------------|
+| `Id`             | long      | Primary Key. Unique identifier for the conversation. |
+| `Freelancer_Id`  | long      | Foreign Key. References the freelancer.       |
+| `Client_Id`      | long      | Foreign Key. References the client.           |
+
+---
+
 
 ### 5. `Portfolio`
 **Description:** Contains portfolio information for freelancers.
@@ -350,6 +351,4 @@ This document provides a detailed description of all tables and relationships in
 
 3. **Foreign Keys**:
    - Referenced in relevant tables as described above.
-
-
 
