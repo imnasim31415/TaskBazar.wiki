@@ -2,6 +2,9 @@
 
 This is the UML diagram for TaskBazar, a marketplace where **Freelancers** and **Clients** interact. The diagram includes entities such as **Freelancer**, **Client**, **Review**, **Portfolio**, **Task**, and **Skill**, showing their relationships.
 
+
+
+
 ## UML Diagram
 
 ```mermaid
@@ -162,3 +165,190 @@ erDiagram
     Job_Post_Interested_Freelancer ||--o| Job_Post : "Job_Post_Id"
     Message ||--o| Conversation : "Conversation_Id"
     Transaction ||--o| Job_Confirmed : "job_confirm_id"
+
+```
+
+
+
+# Database Schema Documentation
+
+This document provides a detailed description of all tables and relationships in the database schema for the system.
+
+---
+
+## Table Definitions
+
+### 1. `Job_Confirmed`
+**Description:** Tracks confirmed jobs, including the freelancer working on the job, start and end times, and job status.
+
+| Column Name    | Data Type   | Description                                     |
+|----------------|-------------|-------------------------------------------------|
+| `Id`           | long        | Primary Key. Unique identifier for the job.     |
+| `job_post_id`  | long        | Foreign Key. References the related job post.   |
+| `Transaction_Id` | long      | References the related transaction.             |
+| `Start_Time`   | TimeStamp   | Job start time.                                 |
+| `End_Time`     | TimeStamp   | Job end time.                                   |
+| `Job_Status`   | Enum        | Status of the job (`done`, `doing`).            |
+| `Freelancer_Id` | long       | Foreign Key. References the freelancer assigned.|
+
+---
+
+### 2. `Conversation`
+**Description:** Represents conversations between freelancers and clients.
+
+| Column Name      | Data Type | Description                                   |
+|------------------|-----------|-----------------------------------------------|
+| `Id`             | long      | Primary Key. Unique identifier for the conversation. |
+| `Freelancer_Id`  | long      | Foreign Key. References the freelancer.       |
+| `Client_Id`      | long      | Foreign Key. References the client.           |
+
+---
+
+### 3. `Freelancer`
+**Description:** Contains details about freelancers.
+
+| Column Name       | Data Type   | Description                                  |
+|-------------------|-------------|----------------------------------------------|
+| `Id`              | long        | Primary Key. Unique identifier for the freelancer. |
+| `User_Name`       | text        | Unique username for the freelancer.          |
+| `Name`            | text        | Full name of the freelancer.                 |
+| `Phone_no`        | text        | Freelancer's phone number.                   |
+| `Address`         | text        | Address of the freelancer.                   |
+| `Email`           | text        | Freelancer's email address.                  |
+| `Password`        | text        | Freelancer's password (encrypted).           |
+| `Skill_Id`        | long        | Foreign Key. References `Skill`.             |
+| `NID`             | text        | National ID of the freelancer.               |
+| `Bank_account`    | text        | Bank account information.                    |
+| `Image`           | BYTEA       | Profile picture.                             |
+| `Rating`          | float       | Overall rating of the freelancer.            |
+| `Is_Available`    | boolean     | Availability status (`true` or `false`).      |
+| `Task_Id`         | Array(long) | List of task IDs assigned to the freelancer.  |
+| `Total_Earning`   | integer     | Total earnings of the freelancer.            |
+| `Portfolio_Id`    | long        | Foreign Key. References the freelancer's portfolio. |
+
+**Relationships:**
+- One-to-Many with `Job_Confirmed` via `Freelancer_Id`.
+- One-to-Many with `Conversation` via `Freelancer_Id`.
+
+---
+
+### 4. `Client`
+**Description:** Contains details about clients.
+
+| Column Name | Data Type | Description                        |
+|-------------|-----------|------------------------------------|
+| `Id`        | long      | Primary Key. Unique identifier.   |
+| `User_Name` | text      | Unique username for the client.    |
+| `Name`      | text      | Full name of the client.           |
+| `Phone`     | text      | Client's phone number.             |
+| `Address`   | text      | Address of the client.             |
+| `Email`     | text      | Client's email address.            |
+| `Password`  | text      | Client's password (encrypted).     |
+| `NID`       | text      | National ID of the client.         |
+| `Image`     | BYTEA     | Profile picture of the client.     |
+
+**Relationships:**
+- One-to-Many with `Conversation` via `Client_Id`.
+- One-to-Many with `Job_Post` via `Client_Id`.
+
+---
+
+### 5. `Portfolio`
+**Description:** Contains portfolio information for freelancers.
+
+| Column Name   | Data Type | Description                        |
+|---------------|-----------|------------------------------------|
+| `Id`          | long      | Primary Key. Unique identifier.   |
+| `Freelancer_Id` | long    | Foreign Key. References `Freelancer`. |
+| `Image`       | text      | Image related to the portfolio.    |
+| `Description` | text      | Description of the portfolio.      |
+| `Skill_Id`    | long      | Foreign Key. References `Skill`.   |
+| `Links`       | text      | External portfolio links.          |
+
+---
+
+### 6. `Task`
+**Description:** Represents tasks assigned to freelancers by clients.
+
+| Column Name     | Data Type   | Description                            |
+|-----------------|-------------|----------------------------------------|
+| `Id`            | long        | Primary Key. Unique identifier.       |
+| `Status`        | Enum        | Task status.                          |
+| `Description`   | text        | Description of the task.              |
+| `Total_Payment` | integer     | Payment for the task.                 |
+| `Payment_Method`| Enum        | Payment method used.                  |
+| `Start_Date`    | Date        | Task start date.                      |
+| `End_Date`      | Date        | Task end date.                        |
+| `Client_Id`     | long        | Foreign Key. References `Client`.     |
+| `Freelancer_Id` | long        | Foreign Key. References `Freelancer`. |
+
+---
+
+### 7. `Review`
+**Description:** Represents reviews provided by clients and freelancers.
+
+| Column Name                   | Data Type | Description                           |
+|-------------------------------|-----------|---------------------------------------|
+| `Id`                          | long      | Primary Key. Unique identifier.      |
+| `Task_Id`                     | long      | Foreign Key. References `Task`.      |
+| `Freelancer_Id`               | long      | Foreign Key. References `Freelancer`.|
+| `Client_Id`                   | long      | Foreign Key. References `Client`.    |
+| `Client_Review_Description`   | text      | Review description by the client.    |
+| `Client_Rating`               | float     | Rating provided by the client.       |
+| `Freelancer_Review_Description` | text    | Review description by the freelancer.|
+| `Freelancer_Rating`           | float     | Rating provided by the freelancer.   |
+
+---
+
+### 8. `Skill`
+**Description:** Represents skills that freelancers possess.
+
+| Column Name  | Data Type | Description                        |
+|--------------|-----------|------------------------------------|
+| `Skill_Id`   | long      | Primary Key. Unique skill ID.      |
+| `Title`      | text      | Title of the skill.               |
+| `Description`| text      | Description of the skill.         |
+
+**Relationships:**
+- One-to-Many with `Freelancer_Skill`.
+
+---
+
+### 9. `Freelancer_Skill`
+**Description:** A bridge table connecting freelancers and their skills.
+
+| Column Name      | Data Type | Description                        |
+|------------------|-----------|------------------------------------|
+| `Skill_Id`       | long      | Foreign Key. References `Skill`.   |
+| `Freelancer_Id`  | long      | Foreign Key. References `Freelancer`. |
+
+---
+
+### 10. `Notification`
+**Description:** Notifications sent to freelancers and clients.
+
+| Column Name  | Data Type | Description                        |
+|--------------|-----------|------------------------------------|
+| `Id`         | long      | Primary Key. Unique identifier.   |
+| `Title`      | text      | Notification title.               |
+| `Description`| text      | Notification description.         |
+| `Time`       | DateTime  | Notification timestamp.           |
+| `Client_Id`  | long      | Foreign Key. References `Client`. |
+| `Freelancer_Id` | long   | Foreign Key. References `Freelancer`. |
+
+---
+
+## Relationships
+1. **One-to-Many Relationships**:
+   - `Freelancer` ↔ `Portfolio`
+   - `Client` ↔ `Job_Post`
+   - `Task` ↔ `Review`
+
+2. **Many-to-Many Relationships**:
+   - `Freelancer` ↔ `Skill` (via `Freelancer_Skill`).
+
+3. **Foreign Keys**:
+   - Referenced in relevant tables as described above.
+
+
+
