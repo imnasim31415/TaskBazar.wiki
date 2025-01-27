@@ -202,8 +202,20 @@ This document provides a detailed description of all tables and relationships in
 | `Portfolio_Id`    | long        | Foreign Key. References the freelancer's portfolio. |
 
 **Relationships:**
-- One-to-Many with `Job_Confirmed` via `Freelancer_Id`.
-- One-to-Many with `Conversation` via `Freelancer_Id`.
+- `Freelancer` has a one-to-many relationship with `Portfolio`:
+  - `Freelancer ||--o{ Portfolio : "Portfolio_Id"`
+- `Freelancer` has a one-to-many relationship with `Freelancer_Skill`:
+  - `Freelancer ||--o{ Freelancer_Skill : "Id"`
+- `Freelancer` has an optional-many relationship with `Job_Confirmed`:
+  - `Job_Confirmed ||--o{ Freelancer : "Freelancer_Id"`
+- `Freelancer` has a many-to-one relationship with `Task`:
+  - `Task ||--o| Freelancer : "Freelancer_Id"`
+- `Freelancer` has a many-to-one relationship with `Review`:
+  - `Review ||--o| Freelancer : "Freelancer_Id"`
+- `Freelancer` has a many-to-one relationship with `Notification`:
+  - `Notification ||--o| Freelancer : "Freelancer_Id"`
+- `Freelancer` has a many-to-one relationship with `Job_Post_Interested_Freelancer`:
+  - `Job_Post_Interested_Freelancer ||--o| Freelancer : "Freelancer_Id"`
 
 ---
 
@@ -223,8 +235,8 @@ This document provides a detailed description of all tables and relationships in
 | `Image`     | BYTEA     | Profile picture of the client.     |
 
 **Relationships:**
-- One-to-Many with `Conversation` via `Client_Id`.
-- One-to-Many with `Job_Post` via `Client_Id`.
+- `Client` has a one-to-many relationship with `Conversation` via `Client_Id`.
+- `Client` has a one-to-many relationship with `Job_Post` via `Client_Id`.
 
 ---
 
@@ -241,6 +253,12 @@ This document provides a detailed description of all tables and relationships in
 | `Job_Status`   | Enum        | Status of the job (`done`, `doing`).            |
 | `Freelancer_Id` | long       | Foreign Key. References the freelancer assigned.|
 
+**Relationships:**
+- `Job_Confirmed` has an optional-many relationship with `Freelancer`:
+  - `Job_Confirmed ||--o{ Freelancer : "Freelancer_Id"`
+- `Job_Confirmed` has a one-to-many relationship with `Transaction`:
+  - `Transaction ||--o| Job_Confirmed : "job_confirm_id"`
+
 ---
 
 ### 4. `Conversation`
@@ -252,8 +270,15 @@ This document provides a detailed description of all tables and relationships in
 | `Freelancer_Id`  | long      | Foreign Key. References the freelancer.       |
 | `Client_Id`      | long      | Foreign Key. References the client.           |
 
----
+**Relationships:**
+- `Conversation` has a many-to-one relationship with `Freelancer`:
+  - `Conversation ||--o| Freelancer : "Freelancer_Id"`
+- `Conversation` has a many-to-one relationship with `Client`:
+  - `Conversation ||--o| Client : "Client_Id"`
+- `Message` has a many-to-one relationship with `Conversation`:
+  - `Message ||--o| Conversation : "Conversation_Id"`
 
+---
 
 ### 5. `Portfolio`
 **Description:** Contains portfolio information for freelancers.
@@ -266,6 +291,10 @@ This document provides a detailed description of all tables and relationships in
 | `Description` | text      | Description of the portfolio.      |
 | `Skill_Id`    | long      | Foreign Key. References `Skill`.   |
 | `Links`       | text      | External portfolio links.          |
+
+**Relationships:**
+- `Portfolio` has a one-to-many relationship with `Portfolio_Skill`:
+  - `Portfolio ||--o{ Portfolio_Skill : "Portfolio_Skill_Id"`
 
 ---
 
@@ -284,6 +313,14 @@ This document provides a detailed description of all tables and relationships in
 | `Client_Id`     | long        | Foreign Key. References `Client`.     |
 | `Freelancer_Id` | long        | Foreign Key. References `Freelancer`. |
 
+**Relationships:**
+- `Task` has a many-to-one relationship with `Client`:
+  - `Task ||--o| Client : "Client_Id"`
+- `Task` has a many-to-one relationship with `Freelancer`:
+  - `Task ||--o| Freelancer : "Freelancer_Id"`
+- `Task` has a one-to-many relationship with `Review`:
+  - `Review ||--o| Task : "Task_Id"`
+
 ---
 
 ### 7. `Review`
@@ -300,8 +337,15 @@ This document provides a detailed description of all tables and relationships in
 | `Freelancer_Review_Description` | text    | Review description by the freelancer.|
 | `Freelancer_Rating`           | float     | Rating provided by the freelancer.   |
 
----
+**Relationships:**
+- `Review` has a many-to-one relationship with `Task`:
+  - `Review ||--o| Task : "Task_Id"`
+- `Review` has a many-to-one relationship with `Client`:
+  - `Review ||--o| Client : "Client_Id"`
+- `Review` has a many-to-one relationship with `Freelancer`:
+  - `Review ||--o| Freelancer : "Freelancer_Id"`
 
+---
 ### 8. `Skill`
 **Description:** Represents skills that freelancers possess.
 
@@ -324,31 +368,23 @@ This document provides a detailed description of all tables and relationships in
 | `Skill_Id`       | long      | Foreign Key. References `Skill`.   |
 | `Freelancer_Id`  | long      | Foreign Key. References `Freelancer`. |
 
+**Relationships:**
+- Many-to-One with `Skill`.
+
 ---
 
 ### 10. `Notification`
 **Description:** Notifications sent to freelancers and clients.
 
-| Column Name  | Data Type | Description                        |
-|--------------|-----------|------------------------------------|
-| `Id`         | long      | Primary Key. Unique identifier.   |
-| `Title`      | text      | Notification title.               |
-| `Description`| text      | Notification description.         |
-| `Time`       | DateTime  | Notification timestamp.           |
-| `Client_Id`  | long      | Foreign Key. References `Client`. |
-| `Freelancer_Id` | long   | Foreign Key. References `Freelancer`. |
+| Column Name     | Data Type  | Description                        |
+|-----------------|------------|------------------------------------|
+| `Id`            | long       | Primary Key. Unique identifier.    |
+| `Title`         | text       | Notification title.                |
+| `Description`   | text       | Notification description.          |
+| `Time`          | DateTime   | Notification timestamp.            |
+| `Client_Id`     | long       | Foreign Key. References `Client`.  |
+| `Freelancer_Id` | long       | Foreign Key. References `Freelancer`. |
 
----
-
-## Relationships
-1. **One-to-Many Relationships**:
-   - `Freelancer` ↔ `Portfolio`
-   - `Client` ↔ `Job_Post`
-   - `Task` ↔ `Review`
-
-2. **Many-to-Many Relationships**:
-   - `Freelancer` ↔ `Skill` (via `Freelancer_Skill`).
-
-3. **Foreign Keys**:
-   - Referenced in relevant tables as described above.
-
+**Relationships:**
+- Many-to-One with `Client`.
+- Many-to-One with `Freelancer`.
