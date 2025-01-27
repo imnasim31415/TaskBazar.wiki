@@ -388,3 +388,72 @@ This document provides a detailed description of all tables and relationships in
 **Relationships:**
 - Many-to-One with `Client`.
 - Many-to-One with `Freelancer`.
+
+### 11. `Job_Post`
+**Description:** Represents a job posting by a client.
+
+| Column Name      | Data Type | Description                        |
+|------------------|-----------|------------------------------------|
+| `Id`             | long      | Primary Key. Unique job ID.       |
+| `Client_Id`      | long      | Foreign Key. References `Client`. |
+| `Job_Title`      | text      | Title of the job.                 |
+| `Job_Description`| text      | Description of the job.           |
+| `Job_Post_Time`  | TimeStamp | Timestamp when the job was posted.|
+| `Deadline`       | integer   | Deadline for the job in days.     |
+| `Budget`         | float     | Budget for the job.               |
+| `Skill_Tags`     | text      | Tags related to the required skills.|
+| `Status`         | Enum      | Status of the job post (e.g., Open, Closed).|
+
+**Relationships:**
+- One-to-Many with `Job_Post_Interested_Freelancer`.
+- Many-to-One with `Client`.
+
+---
+
+### 12. `Transaction`
+**Description:** Represents a financial transaction related to a job.
+
+| Column Name        | Data Type | Description                        |
+|--------------------|-----------|------------------------------------|
+| `Id`               | long      | Primary Key. Unique transaction ID.|
+| `job_confirm_id`   | long      | Foreign Key. References `Job_Confirmed`.|
+| `Timestamp`        | TimeStamp | Timestamp of the transaction.     |
+| `Payment_Method`   | Enum      | Method of payment (e.g., Credit Card, PayPal).|
+| `Sender_Account_Info` | text    | Information about the sender’s account.|
+| `Transaction_Type` | Enum      | Type of transaction (e.g., Payment, Refund).|
+
+**Relationships:**
+- Many-to-One with `Job_Confirmed`.
+
+---
+
+### 13. `Job_Post_Interested_Freelancer`
+**Description:** Represents freelancers who are interested in a particular job post.
+
+| Column Name       | Data Type | Description                        |
+|-------------------|-----------|------------------------------------|
+| `Job_Post_Id`     | long      | Foreign Key. References `Job_Post`.|
+| `Freelancer_Id`   | long      | Foreign Key. References `Freelancer`.|
+
+**Relationships:**
+- Many-to-One with `Job_Post`.
+- Many-to-One with `Freelancer`.
+
+---
+
+### 14. `Message`
+**Description:** Represents a message sent within a conversation.
+
+| Column Name       | Data Type  | Description                        |
+|-------------------|------------|------------------------------------|
+| `Conversation_Id` | long       | Foreign Key. References `Conversation`.|
+| `Id`              | long       | Primary Key. Unique message ID.    |
+| `Content`         | text       | Content of the message.            |
+| `Timestamp`       | DateTime   | Timestamp when the message was sent.|
+| `Status`          | Enum       | Status of the message (e.g., Sent, Delivered).|
+| `Sender_Type`     | Enum       | Type of sender (e.g., Client, Freelancer).|
+
+**Relationships:**
+- Many-to-One with `Conversation`.
+
+---
