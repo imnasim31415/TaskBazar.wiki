@@ -129,7 +129,7 @@ erDiagram
 
     User ||--o{ Conversation : "User1Id"
     User ||--o{ Conversation : "User2Id"
-    Conversation ||--|{ Message : "ConversationId"
+    Conversation ||--o{ Message : "ConversationId"
     User ||--o{ Message : "SenderId"
 
     User ||--o{ FreelancerSkill : "Id"
