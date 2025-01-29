@@ -129,14 +129,14 @@ erDiagram
 
     User ||--o{ Conversation : "User1Id"
     User ||--o{ Conversation : "User2Id"
-    Conversation ||--o{ Message : "ConversationId"
+    Conversation ||--|{ Message : "ConversationId"
     User ||--o{ Message : "SenderId"
 
     User ||--o{ FreelancerSkill : "Id"
     Skill ||--|{ FreelancerSkill : "SkillId"
     User ||--o{ Portfolio : "PortfolioId"
     User ||--o{ Notification : "UserId"
-    User ||--o{ JobPost : "UserId"
+    User ||--o{ JobPost : "ClientId"
 
     JobPost ||--o{ JobPostSkill : "JobPostId"
     Skill ||--o{ JobPostSkill : "SkillId"
@@ -145,7 +145,7 @@ erDiagram
 
     Transaction ||--|| JobConfirmed : "JobConfirmId"
 
-    User ||--o{ JobPostInterestedFreelancer : "UserId"
+    User ||--o{ JobPostInterestedFreelancer : "FreelancerId"
     JobPost ||--o{ JobPostInterestedFreelancer : "JobPostId"
     JobPost ||--|| JobConfirmed: "JobPostID"
 
